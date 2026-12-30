@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3159de">
+<title>随机过程习题室 · 应用随机过程</title>
+<meta name="description" content="林元烈《应用随机过程》第一、二、三、六章课后习题。按章练习、查阅推导、收藏难题，记录掌握进度。">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="math/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="review.css?v=5">
+<link rel="stylesheet" href="guide.css?v=5">
+<script>try{if(localStorage.getItem('sp26-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<script defer src="math/katex.min.js"></script>
+<script defer src="questions.js?v=3"></script>
+<script defer src="review.js"></script>
+<script defer src="guide-data.js?v=5"></script>
+<script defer src="guide.js?v=5"></script>
+<script defer src="app.js?v=5"></script>
+</head>
+<body>
+<header class="top">
+ <div class="wrap top-inner">
+  <a class="brand" href="#chapter/1" id="brand"><img src="mark.svg" width="36" height="36" alt="">随机过程习题室</a>
+  <nav id="nav" aria-label="练习导航">
+   <button data-mode="bank"><i data-icon="book"></i>章节练习</button>
+   <button data-mode="stars"><i data-icon="bookmark"></i>我的收藏</button>
+   <button data-mode="recent"><i data-icon="clock"></i>最近浏览</button>
+  </nav>
+  <div class="tools">
+   <div class="searchbox"><i data-icon="search"></i><input type="search" aria-label="搜索全部题目" id="search" spellcheck="false" autocomplete="off" placeholder="搜索题号或关键词"><kbd>/</kbd><button class="icon" id="cancel-search" aria-label="清空搜索" hidden><i data-icon="x"></i></button></div>
+   <button class="mobile-search icon" aria-label="打开搜索" id="open-search"><i data-icon="search"></i></button>
+   <button class="icon" id="theme" aria-label="切换深色模式"></button>
+  </div>
+ </div>
+</header>
+<div class="wrap layout">
+ <div id="shade" hidden></div>
+ <aside id="side" aria-label="章节和习题导航">
+  <section class="panel chapters">
+    <div class="side-head"><h2><i data-icon="list"></i>章节目录</h2><button class="icon" id="about" title="题库说明" aria-label="题库说明"><i data-icon="info"></i></button><button class="icon" data-close aria-label="关闭目录"><i data-icon="x"></i></button></div>
+    <nav id="chapterlist" aria-label="按教材章节选择"></nav>
+  </section>
+  <section class="panel progress">
+    <div class="side-head"><h2><i data-icon="chart"></i>学习进度</h2></div>
+    <div id="progress"></div>
+    <div class="local-info"><i data-icon="device"></i><span>进度保存在当前浏览器</span></div>
+  </section>
+  <button id="source" class="source"><i data-icon="library"></i><span>林元烈《应用随机过程》<small>清华大学出版社 · 2002 年版</small></span></button>
+  <section class="panel navigator">
+    <div class="side-head"><button data-act="return" class="back-list"><i data-icon="list"></i>返回列表</button><button class="icon" data-close aria-label="关闭目录"><i data-icon="x"></i></button></div>
+    <div id="navcontext"></div>
+    <div id="adjacent" role="navigation" aria-label="习题目录"></div>
+  </section>
+ </aside>
+ <main>
+  <div id="mobile-nav"><button id="drawer-btn" aria-controls="side" aria-expanded="false"><i data-icon="menu"></i><span>章节目录</span></button><button id="mprogress"></button></div>
+  <section id="overview">
+   <section id="banner"><div id="art" aria-hidden="true"></div><div class="hero-text"><div id="eyebrow"></div><h1 id="heading"></h1><div id="stats"></div></div></section>
+   <section class="panel study-map" id="review" aria-labelledby="review-title" hidden>
+    <div class="map-bar">
+     <h2 id="review-title"><i data-icon="tree"></i>复习思路图</h2>
+     <button id="guide-open" aria-haspopup="dialog" aria-controls="guide"><i data-icon="book"></i>本章讲义</button>
+     <button data-act="skip-map">跳到习题</button>
+     <button id="map-toggle" data-act="fold-map" aria-expanded="true" aria-controls="map-tree">收起</button>
+    </div>
+    <div id="map-modes">
+     <div role="group" aria-label="切换思路图内容"></div>
+     <span class="map-help">点详解看完整讲义，点题号练习</span>
+    </div>
+    <div id="map-tree">
+     <svg id="connectors" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+     <h3 id="map-root"></h3>
+     <div id="branches" role="group" aria-label="选择复习分支"></div>
+     <div id="methods" aria-live="polite" aria-atomic="true"></div>
+    </div>
+   </section>
+   <section class="panel bank" tabindex="-1" aria-label="本章习题">
+    <div class="filters">
+     <div id="tabs" role="group" aria-label="题目筛选"></div>
+     <div class="actions">
+      <button class="quiz" role="switch" aria-checked="false" title="开启后，点击习题只展示题干，按需查看解答"><span class="switch"></span>自测模式</button>
+      <button data-act="random" class="primary"><i data-icon="dice"></i>随机一题</button>
+     </div>
+    </div>
+    <div id="tablehead" class="grid-row">
+     <span>题号</span><span class="title-col">习题名称</span>
+     <label class="topic-select"><span id="topic-name">知识点</span><i data-icon="down"></i><select id="topic" aria-label="按知识点筛选"></select></label>
+     <span class="page-col">页码</span><span class="center">掌握</span><span class="center">收藏</span>
+    </div>
+    <div id="list" aria-label="习题列表"></div>
+    <footer id="foot"></footer>
+   </section>
+  </section>
+  <section id="reader" hidden>
+    <div class="reader-nav">
+      <button data-act="return" class="back-list"><i data-icon="list"></i>返回列表</button>
+      <button data-act="directory" class="mobile-directory"><i data-icon="menu"></i>题目目录</button>
+      <div id="crumb"></div>
+      <div class="actions">
+       <button class="quiz" role="switch" aria-checked="false" title="开启后默认隐藏解答"><span class="switch"></span>自测模式</button>
+       <button id="focus" aria-pressed="false"><i data-icon="focus"></i><span>专注阅读</span></button>
+      </div>
+    </div>
+    <article id="paper" class="panel"></article>
+    <div id="dock"></div>
+  </section>
+  <div id="announce" class="sr" role="status"></div>
+ </main>
+</div>
+<dialog id="guide" aria-labelledby="guide-title">
+ <div class="guide-shell">
+  <header class="guide-top">
+   <i data-icon="book"></i><h2 id="guide-title"></h2>
+   <button id="guide-menu" aria-expanded="false" aria-controls="guide-index"><i data-icon="list"></i>目录</button>
+   <button id="guide-close" class="icon" aria-label="关闭本章讲义" autofocus><i data-icon="x"></i></button>
+  </header>
+  <div id="guide-index">
+   <div class="guide-search"><i data-icon="search"></i><input id="guide-query" type="search" aria-label="搜索本章讲义" placeholder="搜索知识点、题号" autocomplete="off"><button id="guide-clear" aria-label="清空讲义搜索" hidden><i data-icon="x"></i></button></div>
+   <nav id="guide-nav" aria-label="本章知识点"></nav>
+  </div>
+  <div class="guide-main">
+   <div id="guide-modes" role="group" aria-label="按内容浏览"></div>
+   <section id="guide-body" tabindex="0" aria-label="复习讲义正文" class="prose"></section>
+  </div>
+ </div>
+</dialog>
+<dialog id="info" aria-labelledby="abouttitle"><div class="dialog-inner">
+ <div class="dialog-title"><h2 id="abouttitle">题库说明</h2><button id="info-close" class="icon" aria-label="关闭"><i data-icon="x"></i></button></div>
+ <p>本题库收录林元烈《应用随机过程》（清华大学出版社，2002 年）第一、二、三、六章的 112 道课后习题，以及 11 道作业补充题。页码对应教材印刷页。</p>
+ <h3>解答来源</h3><p>57 道教材题沿用整理后的课程作业解答，6.18 至 6.20 采用已有详解。其余题目按教材补写参考推导。题干为便于阅读做了整理，部分题目另说明成立条件。补写的解答可与教材和课堂笔记互相核对。</p>
+ <h3>如何练习</h3><p>每章的复习思路图按解题方法分组。点「详解」阅读对应主题，也可在「本章讲义」按定义、定理、公式或解法查阅。讲义根据教材与题解归纳，标注的是相关小节的起始页。选择分支后，点击题号即可按该分支的顺序练习。点击列表里的题目可按当前筛选结果练习。开启自测模式可先独立作答。知识点为复习分类，可用来筛选习题。按 / 搜索题号或关键词，阅读时按左右方向键切题，按 Esc 返回列表。整体进度只统计教材题，补充题单独记录。收藏、掌握状态和最近浏览保存在当前浏览器。</p>
+ <button id="info-ok" class="primary">知道了</button>
+</div></dialog>
+<dialog id="figure-view" aria-labelledby="figure-title">
+ <div class="dialog-title"><h2 id="figure-title">状态转移图</h2><button class="icon" aria-label="关闭转移图" id="close-figure"><i data-icon="x"></i></button></div>
+ <div id="canvas"><img alt="放大的状态转移图"></div>
+ <div class="figure-controls"><button id="smaller" aria-label="缩小">−</button><button id="fit" title="恢复适合宽度">适合宽度</button><button id="larger" aria-label="放大">＋</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<noscript>开启浏览器的 JavaScript 功能后即可浏览习题和解答。</noscript>
+</body></html>
